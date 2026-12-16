@@ -26,6 +26,8 @@ export default config({
             { label: 'Business', value: 'Business' },
             { label: 'Development', value: 'Development' },
             { label: 'Productivity', value: 'Productivity' },
+            { label: 'Research', value: 'Research' },
+            { label: 'Space', value: 'Space' },
           ],
           defaultValue: 'Engineering',
         }),
