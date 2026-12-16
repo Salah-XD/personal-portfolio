@@ -4,6 +4,7 @@ import {
   Terminal,
   Rocket,
   Zap,
+  Building2,
   GitBranch,
   FileText,
   Users,
@@ -28,15 +29,15 @@ import { useEntranceAnimations } from '../lib/useEntranceAnimations';
 import { applyTilt } from '../lib/tilt';
 import { runUrlCommand } from '../lib/urlCommand';
 import { setCrt } from './CrtOverlay';
-import { projects, author, qsat, shineup, type Project } from '../config/portfolio';
+import type { Profile, Venture, Project, ProjectStatus } from '../lib/site';
 
-const statusColor: Record<Project['status'], string> = {
+const statusColor: Record<ProjectStatus, string> = {
   live: 'text-emerald-700 dark:text-emerald-400',
   development: 'text-amber-700 dark:text-amber-400',
   archived: 'text-slate-500 dark:text-slate-400',
 };
 
-const fullText = 'Mohd Salahudeen — software engineer & Entrepreneur.';
+const ventureIcon = { rocket: Rocket, zap: Zap, building: Building2 } as const;
 
 interface Stats {
   postCount: number;
@@ -75,12 +76,16 @@ interface StatusSnapshot {
 }
 
 interface PortfolioProps {
+  profile: Profile;
+  ventures: Venture[];
+  projects: Project[];
   stats?: Stats;
   latestPosts?: LatestPost[];
   status?: StatusSnapshot;
 }
 
-function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
+function Portfolio({ profile, ventures, projects, stats, latestPosts, status }: PortfolioProps) {
+  const fullText = profile.devHeadline;
   const [currentPath, setCurrentPath] = useState('~');
   const [showCursor, setShowCursor] = useState(true);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -136,11 +141,12 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
   ];
 
   // Rendered as JSON output under the `cat social_links.json` prompt in the contact section.
-  const socialLinks = [
-    { key: 'email', value: author.email, href: `mailto:${author.email}` },
-    { key: 'github', value: 'github.com/Salah-XD', href: author.github },
-    { key: 'linkedin', value: 'linkedin.com/in/thisis-salah', href: author.linkedin },
-    { key: 'status', value: 'open to interesting problems & good conversations' },
+  const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const socialLinks: { key: string; value: string; href?: string }[] = [
+    { key: 'email', value: profile.email, href: `mailto:${profile.email}` },
+    ...(profile.github ? [{ key: 'github', value: shortUrl(profile.github), href: profile.github }] : []),
+    ...(profile.linkedin ? [{ key: 'linkedin', value: shortUrl(profile.linkedin), href: profile.linkedin }] : []),
+    ...(profile.statusLine ? [{ key: 'status', value: profile.statusLine }] : []),
   ];
 
   return (
@@ -207,7 +213,7 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
           </h1>
 
           <p className="font-mono text-base md:text-lg leading-relaxed max-w-2xl text-slate-600 dark:text-slate-300">
-            I write the code and run the company — from GIS platforms to student satellites.
+            {profile.devTagline}
           </p>
         </div>
       </section>
@@ -219,24 +225,28 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
             <GlitchText>salahxd@dev:~/ventures$ ls -la</GlitchText>
           </div>
 
+          {ventures.map((v, i) => {
+            const Icon = ventureIcon[v.icon] ?? Rocket;
+            return (
           <div
+            key={v.slug}
             data-anim="card"
-            className="rounded-lg border border-slate-200 dark:border-emerald-500/40 bg-slate-50 dark:bg-emerald-500/5 p-5 sm:p-6"
+            className={`${i > 0 ? 'mt-4 ' : ''}rounded-lg border border-slate-200 dark:border-emerald-500/40 bg-slate-50 dark:bg-emerald-500/5 p-5 sm:p-6`}
           >
             <div className="flex items-center flex-wrap gap-2 mb-2">
-              <Rocket className="w-5 h-5 text-slate-700 dark:text-emerald-400 shrink-0" />
-              <h2 id="ventures-heading" className="font-mono font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">{qsat.name}</h2>
+              <Icon className="w-5 h-5 text-slate-700 dark:text-emerald-400 shrink-0" />
+              <h2 id={i === 0 ? 'ventures-heading' : undefined} className="font-mono font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">{v.name}</h2>
               <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-                {qsat.role}
+                {v.role}
               </span>
             </div>
 
             <p className="text-slate-600 dark:text-slate-300 mb-4 max-w-2xl text-sm leading-relaxed">
-              {qsat.tagline}
+              {v.tagline}
             </p>
 
             <ul className="space-y-1.5 mb-5 font-mono text-xs sm:text-sm">
-              {qsat.highlights.map((h) => (
+              {v.highlights.map((h) => (
                 <li key={h.label} className="flex gap-2">
                   <span className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true">›</span>
                   <span className="text-slate-600 dark:text-slate-300">
@@ -249,15 +259,18 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
             </ul>
 
             <div className="flex flex-wrap gap-2 font-mono text-xs sm:text-sm">
+              {v.url && (
               <a
-                href={qsat.url}
+                href={v.url}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-slate-800 text-white dark:bg-emerald-500 dark:text-slate-900 hover:opacity-90 transition-opacity"
               >
-                Visit {qsat.name}
+                Visit {v.name}
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
+              )}
+              {v.showPressLink && (
               <a
                 href="/press"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -265,50 +278,11 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
                 Press &amp; launch coverage
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
+              )}
             </div>
           </div>
-
-          <div
-            data-anim="card"
-            className="mt-4 rounded-lg border border-slate-200 dark:border-emerald-500/40 bg-slate-50 dark:bg-emerald-500/5 p-5 sm:p-6"
-          >
-            <div className="flex items-center flex-wrap gap-2 mb-2">
-              <Zap className="w-5 h-5 text-slate-700 dark:text-emerald-400 shrink-0" />
-              <h2 className="font-mono font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">{shineup.name}</h2>
-              <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-                {shineup.role}
-              </span>
-            </div>
-
-            <p className="text-slate-600 dark:text-slate-300 mb-4 max-w-2xl text-sm leading-relaxed">
-              {shineup.tagline}
-            </p>
-
-            <ul className="space-y-1.5 mb-5 font-mono text-xs sm:text-sm">
-              {shineup.highlights.map((h) => (
-                <li key={h.label} className="flex gap-2">
-                  <span className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true">›</span>
-                  <span className="text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-900 dark:text-slate-100 font-semibold">{h.label}</span>
-                    <span className="text-slate-400 dark:text-slate-500"> — </span>
-                    {h.detail}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-wrap gap-2 font-mono text-xs sm:text-sm">
-              <a
-                href={shineup.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-slate-800 text-white dark:bg-emerald-500 dark:text-slate-900 hover:opacity-90 transition-opacity"
-              >
-                Visit {shineup.name}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
@@ -493,7 +467,7 @@ function Portfolio({ stats, latestPosts, status }: PortfolioProps) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { label: 'Currently', value: 'Building QSat' },
+                { label: 'Currently', value: `Building ${profile.currentlyBuilding.name}` },
                 { label: 'Source', value: 'github.com/Salah-XD' },
                 { label: 'Stack', value: 'Astro · React · TypeScript' },
               ].map(({ label, value }) => (

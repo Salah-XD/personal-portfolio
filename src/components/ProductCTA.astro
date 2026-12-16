@@ -1,10 +1,12 @@
 ---
 // Product call-to-action — funnels blog readers toward the product you're
-// promoting. Pulls from `author.currentlyBuilding` in src/config/portfolio.ts,
-// so editing that one config object updates every CTA across the site.
+// promoting. Pulls from Profile → "Currently building" in Keystatic,
+// so editing that one field updates every CTA across the site.
 // Renders nothing if no product URL is configured.
 import { ArrowRight } from 'lucide-react';
-import { author } from '../config/portfolio';
+import { getProfile } from '../lib/site';
+
+const { currentlyBuilding } = await getProfile();
 
 interface Props {
   /** Override the configured product (e.g. promote a different one per post). */
@@ -16,9 +18,9 @@ interface Props {
 }
 
 const product = {
-  name: Astro.props.name ?? author.currentlyBuilding.name,
-  description: Astro.props.description ?? author.currentlyBuilding.description,
-  url: Astro.props.url ?? author.currentlyBuilding.url,
+  name: Astro.props.name ?? currentlyBuilding.name,
+  description: Astro.props.description ?? currentlyBuilding.description,
+  url: Astro.props.url ?? currentlyBuilding.url,
 };
 ---
 

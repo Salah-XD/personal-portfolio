@@ -1,0 +1,28 @@
+{
+  "name": "QSat",
+  "role": "Founder",
+  "tagline": "A space education company I founded — making space tech accessible to every student.",
+  "url": "https://qsat.vercel.app",
+  "instagram": "https://www.instagram.com/qsat.diy/",
+  "icon": "rocket",
+  "highlights": [
+    {
+      "label": "ParkSat",
+      "detail": "Student satellite w/ Park College, inaugurated by Nambi Narayanan."
+    },
+    {
+      "label": "CubeSat Lab Kit",
+      "detail": "India's first hands-on satellite kit."
+    },
+    {
+      "label": "AstroKids & AstroRangers",
+      "detail": "Space-to-CubeSat learning pathways."
+    },
+    {
+      "label": "Impact",
+      "detail": "Hundreds of students building real hardware."
+    }
+  ],
+  "showPressLink": true,
+  "order": 1
+}

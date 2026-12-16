@@ -4,33 +4,14 @@ import { ArrowLeft, ExternalLink, Instagram, Play, Newspaper } from 'lucide-reac
 import ThemeToggle from '../components/ThemeToggle';
 import SearchPalette from '../components/SearchPalette';
 import SfxToggle from '../components/SfxToggle';
-import { qsat } from '../config/portfolio';
+import { getPress } from '../lib/site';
 
-// Launch videos. PARKSAT 25 is the confirmed ParkSat launch video.
-const videos = [
-  { id: 'nYaIimGE-0g', title: 'PARKSAT 25 — Launch' },
-];
-
-// Featured local media coverage (image-based — Simplicity, Coimbatore).
-// Set `url` once the Simplicity article/post link is available, and it becomes clickable.
-const featuredCoverage = {
-  outlet: 'Simplicity · Coimbatore',
-  caption: 'ParkSat launch — local media coverage',
-  image: '/qsat/simplicitycoimbatore_1761830048_3754825053323311603_3985389509.jpg',
-  url: null as string | null,
-};
-
-// News/media ARTICLE links. Add { outlet, title, url, date } — they render as cards.
-const coverage: { outlet: string; title: string; url: string; date?: string }[] = [
-];
-
-// Instagram posts & reels (@qsat.diy + coverage) — native embeds via embed.js.
-const posts = [
-  { url: 'https://www.instagram.com/reel/DQcRnwnElRT/', caption: 'Media coverage (Tamil) — ParkSat launch' },
-  { url: 'https://www.instagram.com/p/DRO-9VRkhH3/', caption: 'ParkSat — launch carousel' },
-  { url: 'https://www.instagram.com/p/DOtMXjAkoHJ/', caption: 'QSat brand & product at the Rotary RYLA stall' },
-  { url: 'https://www.instagram.com/p/DLlAQWxz-WP/', caption: 'First QSat Lab Kit launch — RYLA Starter Stars' },
-];
+// All press content is edited in Keystatic → "Press page".
+const press = await getPress();
+const videos = press.videos;
+const featuredCoverage = press.featured;
+const coverage = press.articles;
+const posts = press.instagram;
 ---
 
 <Layout
@@ -62,11 +43,9 @@ const posts = [
         <div class="font-mono text-sm mb-4 text-slate-600 dark:text-emerald-400">
           salahxd@dev:~/press$ cat press.md
         </div>
-        <h1 class="font-mono text-3xl sm:text-4xl mb-4 leading-tight">QSat &amp; ParkSat in the media</h1>
+        <h1 class="font-mono text-3xl sm:text-4xl mb-4 leading-tight">{press.heading}</h1>
         <p class="text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-          Coverage of <a href={qsat.url} target="_blank" rel="noreferrer" class="underline decoration-dotted underline-offset-4 hover:text-slate-900 dark:hover:text-emerald-400">QSat</a>
-          and the <strong>ParkSat</strong> student-satellite program — built with Park College of Engineering &amp; Technology and
-          inaugurated by ISRO scientist &amp; Padma Bhushan awardee Nambi Narayanan.
+          {press.intro}
         </p>
       </section>
 
@@ -85,7 +64,7 @@ const posts = [
               >
                 <iframe
                   class="absolute inset-0 w-full h-full"
-                  src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+                  src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`}
                   title={v.title}
                   loading="lazy"
                   frameborder="0"

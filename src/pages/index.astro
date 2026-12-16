@@ -4,7 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import Portfolio from '../components/Portfolio';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
+import { getProfile, getVentures, getProjects } from '../lib/site';
 
+const [profile, ventures, projects] = await Promise.all([getProfile(), getVentures(), getProjects()]);
 const posts = await getCollection('blog');
 const postCount = posts.length;
 const latestPosts = posts
@@ -75,6 +77,9 @@ const status = {
 >
   <Portfolio
     client:load
+    profile={profile}
+    ventures={ventures}
+    projects={projects}
     stats={{ postCount, publicRepos, githubFollowers, yearsCoding, buildTime, commitSha, postsTrend }}
     latestPosts={latestPosts}
     status={status}

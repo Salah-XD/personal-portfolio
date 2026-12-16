@@ -1,0 +1,12 @@
+{
+  "name": "dockshift",
+  "plainDescription": "A productive dock for developers.",
+  "description": "A productive dock for developers.",
+  "tech": [
+    "JavaScript"
+  ],
+  "status": "live",
+  "impact": "Developer tool",
+  "url": "https://github.com/Salah-XD/dockshift",
+  "order": 5
+}

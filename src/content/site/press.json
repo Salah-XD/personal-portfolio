@@ -1,0 +1,36 @@
+{
+  "heading": "QSat & ParkSat in the media",
+  "intro": "Coverage of QSat and the ParkSat student-satellite program — built with Park College of Engineering & Technology and inaugurated by ISRO scientist & Padma Bhushan awardee Nambi Narayanan.",
+  "featured": {
+    "outlet": "Simplicity · Coimbatore",
+    "title": "QSat & ParkSat in the media",
+    "caption": "ParkSat launch — local media coverage",
+    "image": "/images/press/simplicity-coimbatore.jpg",
+    "url": null
+  },
+  "articles": [],
+  "videos": [
+    {
+      "youtubeId": "nYaIimGE-0g",
+      "title": "PARKSAT 25 — Launch"
+    }
+  ],
+  "instagram": [
+    {
+      "url": "https://www.instagram.com/reel/DQcRnwnElRT/",
+      "caption": "Media coverage (Tamil) — ParkSat launch"
+    },
+    {
+      "url": "https://www.instagram.com/p/DRO-9VRkhH3/",
+      "caption": "ParkSat — launch carousel"
+    },
+    {
+      "url": "https://www.instagram.com/p/DOtMXjAkoHJ/",
+      "caption": "QSat brand & product at the Rotary RYLA stall"
+    },
+    {
+      "url": "https://www.instagram.com/p/DLlAQWxz-WP/",
+      "caption": "First QSat Lab Kit launch — RYLA Starter Stars"
+    }
+  ]
+}

@@ -4,7 +4,9 @@ import { ArrowLeft, ArrowRight, Github, Linkedin, Mail, MapPin, Terminal } from 
 import ThemeToggle from '../components/ThemeToggle';
 import SearchPalette from '../components/SearchPalette';
 import SfxToggle from '../components/SfxToggle';
-import { author } from '../config/portfolio';
+import { getProfile } from '../lib/site';
+
+const author = await getProfile();
 ---
 
 <Layout

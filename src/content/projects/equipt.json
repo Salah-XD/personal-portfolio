@@ -1,0 +1,15 @@
+{
+  "name": "equipt",
+  "plainDescription": "Ready-made AI helpers for founders: marketing, sales, operations and finance.",
+  "description": "Verified AI skills & agents for founders and operators — marketing, sales, ops, finance — scored on the Equipt Standard.",
+  "tech": [
+    "Astro",
+    "Claude",
+    "AI agents",
+    "TypeScript"
+  ],
+  "status": "live",
+  "impact": "AI agent marketplace",
+  "url": "https://github.com/Salah-XD/equipt",
+  "order": 2
+}

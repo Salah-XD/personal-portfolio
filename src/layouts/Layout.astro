@@ -7,7 +7,7 @@ import Konami from '../components/Konami';
 import CrtOverlay from '../components/CrtOverlay';
 import KeyboardHelp from '../components/KeyboardHelp';
 import GlobalShortcuts from '../components/GlobalShortcuts';
-import { author } from '../config/portfolio';
+import { getProfile } from '../lib/site';
 
 interface Props {
   title: string;
@@ -33,7 +33,8 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteName = 'Mohd Salahudeen';
+const profile = await getProfile();
+const siteName = profile.name;
 const twitterHandle = '@thisis_salah';
 const resolvedOgImage = ogImage
   ? new URL(ogImage, Astro.site ?? 'https://salahxd.dev').toString()
@@ -91,7 +92,7 @@ const structuredData = [
       'Space Education',
       'Startups',
     ],
-    sameAs: [author.github, author.linkedin, 'https://x.com/thisis_salah'],
+    sameAs: [profile.github, profile.linkedin, profile.x].filter(Boolean),
   },
 ];
 

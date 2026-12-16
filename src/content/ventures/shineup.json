@@ -1,0 +1,28 @@
+{
+  "name": "ShineUp",
+  "role": "Founder & CEO",
+  "tagline": "A software, cloud, and marketing studio. We design, build, host, and grow digital products end to end, so clients get one team instead of four vendors.",
+  "url": "https://shineup.digital",
+  "instagram": "https://www.instagram.com/shineup.digital/",
+  "icon": "zap",
+  "highlights": [
+    {
+      "label": "Software",
+      "detail": "Websites, apps, and in-house CRM/ERP."
+    },
+    {
+      "label": "Cloud",
+      "detail": "Managed hosting and VPS, kept running."
+    },
+    {
+      "label": "Marketing",
+      "detail": "Brand and campaigns that get products found."
+    },
+    {
+      "label": "Impact",
+      "detail": "50+ projects shipped for 30+ clients."
+    }
+  ],
+  "showPressLink": false,
+  "order": 2
+}

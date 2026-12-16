@@ -1,0 +1,27 @@
+{
+  "stats": [
+    {
+      "value": "50+",
+      "label": "projects shipped at ShineUp"
+    },
+    {
+      "value": "30+",
+      "label": "clients served"
+    },
+    {
+      "value": "100s",
+      "label": "students building real hardware"
+    },
+    {
+      "value": "1",
+      "label": "student satellite: ParkSat"
+    }
+  ],
+  "featuredIn": [
+    {
+      "name": "Simplicity · Coimbatore",
+      "url": null
+    }
+  ],
+  "highlight": "ParkSat inaugurated by ISRO scientist Nambi Narayanan"
+}

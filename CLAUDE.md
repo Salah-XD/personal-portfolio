@@ -26,6 +26,10 @@ When adding or renaming a field, edit **both** files. The Zod schema validates a
 
 Both schemas now glob `**/*.{md,mdoc}` and the `@astrojs/markdoc` integration is wired in. The Keystatic markdoc field has its image asset path configured to `public/images/blog/`. If you add new image-bearing posts via Keystatic in production, do a hard refresh on `/keystatic` first so the admin loads the latest config — otherwise images get dumped beside the `.mdoc` and break the build.
 
+### Site content (non-blog) lives in Keystatic too
+
+Profile, Home, Press, Now and Uses are Keystatic **singletons** (JSON in `src/content/site/`); Ventures, Projects and Publications are **collections** (JSON in `src/content/{ventures,projects,publications}/`). They are read only through `src/lib/site.ts` (Keystatic reader, build time) — `.astro` pages call it and pass plain objects to React islands as props. There is no Zod mirror for these, so editing `keystatic.config.ts` + `src/lib/site.ts` is enough. Publications with status `draft` are filtered out in `getPublications()` and never render. Don't reintroduce a hard-coded config file.
+
 ### Routing
 
 - `src/pages/index.astro` → mounts `<Portfolio client:load />`.

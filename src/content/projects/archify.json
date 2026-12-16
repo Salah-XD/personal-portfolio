@@ -1,0 +1,16 @@
+{
+  "name": "archify",
+  "plainDescription": "A Chrome extension that shows how any website is built, and where it might be unsafe.",
+  "description": "Architecture intelligence + client-side security for any web app, right in the browser — a local-first Chrome MV3 extension.",
+  "tech": [
+    "TypeScript",
+    "React",
+    "Svelte",
+    "WXT",
+    "Tailwind"
+  ],
+  "status": "live",
+  "impact": "Chrome extension",
+  "url": "https://github.com/Salah-XD/archify",
+  "order": 1
+}

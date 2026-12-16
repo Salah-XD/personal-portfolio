@@ -1,0 +1,30 @@
+{
+  "name": "Mohd Salahudeen",
+  "handle": "Salah-XD",
+  "role": "software engineer · founder of QSat & ShineUp",
+  "location": "India",
+  "email": "thisissalah.dev@gmail.com",
+  "github": "https://github.com/Salah-XD",
+  "linkedin": "https://www.linkedin.com/in/thisis-salah/",
+  "x": "https://x.com/thisis_salah",
+  "portrait": null,
+  "greeting": "Hi, I'm Salah.",
+  "intro": "I'm a software engineer from India. I started QSat, where students learn space tech by building real satellite hardware, and ShineUp, a studio that builds websites and apps for businesses. I also write here about AI and space.",
+  "devHeadline": "Mohd Salahudeen — software engineer & Entrepreneur.",
+  "devTagline": "I write the code and run the company — from GIS platforms to student satellites.",
+  "bio": [
+    "I'm Salah, a developer, entrepreneur, and builder driven by curiosity.",
+    "Over the years, I've worked across software engineering, geospatial technologies, space education, and startup development—turning ideas into products that solve real problems. Whether it's building scalable web applications, designing GIS platforms, creating educational CubeSat programs, or launching new ventures, I enjoy working at the intersection of technology and impact.",
+    "I believe the best projects are born from asking simple questions: \"Can this be done better?\" and \"What can we learn by building it ourselves?\" That mindset has led me to develop products ranging from survey and geospatial platforms to STEM education initiatives that introduce students to space technology and engineering.",
+    "When I'm not coding or designing systems, you'll usually find me exploring new technologies, refining business ideas, teaching STEM concepts, or working on projects that combine innovation with practical value.",
+    "For me, technology is more than writing code—it's about creating tools, experiences, and opportunities that make a meaningful difference."
+  ],
+  "currentlyBuilding": {
+    "name": "QSat",
+    "url": "https://qsat.vercel.app",
+    "description": "the space education company I founded — making space tech accessible to every student."
+  },
+  "contactHeading": "Say hello",
+  "contactText": "Have a project in mind, or want to talk about QSat or ShineUp? Email is the easiest way to reach me.",
+  "statusLine": "open to interesting problems & good conversations"
+}
