@@ -19,6 +19,23 @@
     "When I'm not coding or designing systems, you'll usually find me exploring new technologies, refining business ideas, teaching STEM concepts, or working on projects that combine innovation with practical value.",
     "For me, technology is more than writing code—it's about creating tools, experiences, and opportunities that make a meaningful difference."
   ],
+  "focusAreas": [
+    {
+      "title": "Software",
+      "description": "Web applications, GIS and survey platforms, and open-source developer tools.",
+      "icon": "code"
+    },
+    {
+      "title": "Space education",
+      "description": "At QSat: student satellites, CubeSat kits and learning paths for schools and colleges.",
+      "icon": "orbit"
+    },
+    {
+      "title": "Building companies",
+      "description": "At ShineUp: one team that designs, builds, hosts and markets digital products.",
+      "icon": "building"
+    }
+  ],
   "currentlyBuilding": {
     "name": "QSat",
     "url": "https://qsat.vercel.app",

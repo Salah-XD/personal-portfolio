@@ -1,0 +1,217 @@
+---
+// Home page, normal mode. All copy comes from Keystatic via src/lib/site.ts.
+import NewsletterForm from './NewsletterForm';
+import { formatDate } from '../lib/format';
+import type { Profile, Venture, Project, HomeContent, Publication, PressContent } from '../lib/site';
+
+interface LatestPost {
+  title: string;
+  slug: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  readTime: string;
+}
+
+interface Props {
+  profile: Profile;
+  ventures: Venture[];
+  projects: Project[];
+  home: HomeContent;
+  latestPosts: LatestPost[];
+  publications: Publication[];
+  press: PressContent;
+}
+
+const { profile, ventures, projects, home, latestPosts, publications, press } = Astro.props;
+const initials = profile.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const shownPublications = (publications.some((p) => p.featured) ? publications.filter((p) => p.featured) : publications).slice(0, 3);
+const pressItems = [
+  ...(press.featured.outlet ? [{ title: press.featured.title || press.featured.outlet, meta: `${press.featured.outlet} · Press`, href: press.featured.url || '/press' }] : []),
+  ...press.articles.slice(0, 2).map((a) => ({ title: a.title, meta: [a.outlet, formatDate(a.date)].filter(Boolean).join(' · '), href: a.url })),
+];
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const eyebrow = 'text-[15px] font-semibold text-accent dark:text-accent-light mb-3';
+const h2 = 'font-display text-3xl sm:text-[40px] font-bold tracking-tight text-slate-900 dark:text-white';
+const btnPrimary = 'inline-flex items-center min-h-[48px] px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold transition-colors';
+const btnSecondary = 'inline-flex items-center min-h-[48px] px-6 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+---
+
+<main class="font-body text-slate-900 dark:text-slate-100">
+  <!-- Hero -->
+  <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-16 sm:pb-20 flex flex-wrap items-center gap-12 lg:gap-14">
+    <div class="flex-[999_1_520px] min-w-0">
+      <p class={`${eyebrow} mb-5`}>{profile.role.replace(/^./, (c) => c.toUpperCase())}</p>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-[64px] font-bold leading-[1.05] tracking-tight mb-6">{profile.greeting}</h1>
+      <p class="text-lg sm:text-xl leading-relaxed text-slate-600 dark:text-slate-300 max-w-[620px] mb-9">{profile.intro}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/blog/" class={btnPrimary}>Read my writing</a>
+        <a href="#hello" class={btnSecondary}>Get in touch</a>
+      </div>
+    </div>
+    {profile.portrait ? (
+      <img src={profile.portrait} alt={`Portrait of ${profile.name}`} width="400" height="500" class="flex-[1_1_300px] max-w-[400px] w-full aspect-[4/5] object-cover rounded-3xl" />
+    ) : (
+      <div aria-hidden="true" class="hidden sm:flex flex-[1_1_300px] max-w-[400px] aspect-[4/5] rounded-3xl bg-accent-soft dark:bg-accent/15 items-center justify-center font-display text-7xl font-bold text-accent dark:text-accent-light">{initials}</div>
+    )}
+  </section>
+
+  <!-- Featured in -->
+  {(home.featuredIn.length > 0 || home.highlight) && (
+    <section aria-label="Recognition" class="border-y border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center gap-x-10 gap-y-3 text-[15px] text-slate-600 dark:text-slate-300">
+        {home.featuredIn.length > 0 && <span class="font-semibold text-slate-900 dark:text-white">Featured in</span>}
+        {home.featuredIn.map((f) => f.url
+          ? <a href={f.url} target="_blank" rel="noreferrer" class="hover:text-slate-950 dark:hover:text-white">{f.name}</a>
+          : <span>{f.name}</span>)}
+        {home.highlight && <span class="lg:ml-auto">{home.highlight}</span>}
+      </div>
+    </section>
+  )}
+
+  <!-- Companies -->
+  {ventures.length > 0 && (
+    <section id="companies" class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-20 sm:pt-24 pb-10 scroll-mt-6">
+      <p class={eyebrow}>What I'm building</p>
+      <h2 class={`${h2} mb-10`}>{ventures.length === 2 ? 'The two companies I run' : 'Companies I run'}</h2>
+      <div class="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
+        {ventures.map((v) => (
+          <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-7 sm:p-9 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-[28px] font-bold">{v.name}</h3>
+              <span class="text-[13px] font-semibold text-accent dark:text-accent-light bg-accent-soft dark:bg-accent/15 px-3 py-1.5 rounded-full">{v.role}</span>
+            </div>
+            <p class="text-[17px] leading-relaxed text-slate-600 dark:text-slate-300">{v.tagline}</p>
+            {v.highlights.length > 0 && (
+              <ul class="grid gap-3 text-[15px] leading-normal">
+                {v.highlights.map((h) => (
+                  <li><strong class="font-semibold">{h.label}</strong> <span class="text-slate-600 dark:text-slate-400">· {h.detail}</span></li>
+                ))}
+              </ul>
+            )}
+            {v.url && (
+              <a href={v.url} target="_blank" rel="noreferrer" class="mt-auto font-semibold text-[15px] text-accent dark:text-accent-light hover:text-accent-hover">
+                Visit {v.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} →
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Numbers -->
+  {home.stats.length > 0 && (
+    <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <dl class="grid gap-6 grid-cols-[repeat(auto-fit,minmax(200px,1fr))] bg-slate-900 dark:bg-slate-800/60 rounded-3xl p-8 sm:p-11">
+        {home.stats.map((s) => (
+          <div class="flex flex-col-reverse">
+            <dt class="text-[15px] text-slate-300 mt-1.5">{s.label}</dt>
+            <dd class="font-display text-[44px] font-bold text-white leading-none">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <!-- Writing -->
+  {latestPosts.length > 0 && (
+    <section id="writing" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-9">
+        <div><p class={eyebrow}>Writing</p><h2 class={h2}>Recent posts</h2></div>
+        <a href="/blog/" class="font-semibold text-[15px] text-accent dark:text-accent-light hover:text-accent-hover">All posts →</a>
+      </div>
+      <div class="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]">
+        {latestPosts.map((p) => (
+          <a href={`/blog/${p.slug}/`} class="group flex flex-col gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 p-7 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+            <span class="text-[13px] font-semibold text-accent dark:text-accent-light">{p.category}</span>
+            <span class="font-display text-[22px] font-semibold leading-snug group-hover:underline decoration-2 underline-offset-4">{p.title}</span>
+            {p.excerpt && <span class="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">{p.excerpt}</span>}
+            <span class="text-sm text-slate-500 dark:text-slate-400 mt-auto">{[formatDate(p.date), p.readTime].filter(Boolean).join(' · ')}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Publications: appear automatically once one is published in Keystatic -->
+  {shownPublications.length > 0 && (
+    <section id="publications" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div><p class={eyebrow}>Publications</p><h2 class={h2}>Published work</h2></div>
+        <a href="/press#publications" class="font-semibold text-[15px] text-accent dark:text-accent-light hover:text-accent-hover">See all →</a>
+      </div>
+      <ul class="border-t border-slate-200 dark:border-slate-800">
+        {shownPublications.map((p) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 border-b border-slate-200 dark:border-slate-800">
+            {p.url ? <a href={p.url} target="_blank" rel="noreferrer" class="text-lg font-semibold hover:underline">{p.title}</a> : <span class="text-lg font-semibold">{p.title}</span>}
+            <span class="text-[15px] text-slate-600 dark:text-slate-400">{[p.venue, p.year].filter(Boolean).join(' · ')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- Press -->
+  {pressItems.length > 0 && (
+    <section id="in-the-news" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div><p class={eyebrow}>Press</p><h2 class={h2}>In the news</h2></div>
+        <a href="/press" class="font-semibold text-[15px] text-accent dark:text-accent-light hover:text-accent-hover">See all →</a>
+      </div>
+      <ul class="border-t border-slate-200 dark:border-slate-800">
+        {pressItems.map((p) => (
+          <li class="border-b border-slate-200 dark:border-slate-800">
+            <a href={p.href} {...(isExternal(p.href) ? { target: '_blank', rel: 'noreferrer' } : {})} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 hover:text-accent dark:hover:text-accent-light">
+              <span class="text-lg font-semibold">{p.title}</span>
+              <span class="text-[15px] text-slate-600 dark:text-slate-400">{p.meta}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- Projects -->
+  {projects.length > 0 && (
+    <section id="things-ive-built" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <p class={eyebrow}>Things I've built</p>
+      <h2 class={`${h2} mb-9`}>Side projects and open-source tools</h2>
+      <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
+        {projects.map((p) => {
+          const body = (
+            <>
+              <span class="block font-semibold text-[17px] mb-1.5">{p.displayName}</span>
+              <span class="block text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{p.plainDescription}</span>
+            </>
+          );
+          return p.url
+            ? <a href={p.url} target="_blank" rel="noreferrer" class="rounded-2xl bg-slate-50 dark:bg-slate-900/70 p-6 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">{body}</a>
+            : <div class="rounded-2xl bg-slate-50 dark:bg-slate-900/70 p-6">{body}</div>;
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- Newsletter -->
+  <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+    <NewsletterForm
+      client:visible
+      look="normal"
+      source="home-normal"
+      title="Get new posts by email."
+      description="I'll send you an email when I publish something new. You can unsubscribe any time."
+    />
+  </section>
+
+  <!-- Contact -->
+  <section id="hello" class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-24 text-center scroll-mt-6">
+    <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">{profile.contactHeading}</h2>
+    {profile.contactText && <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8">{profile.contactText}</p>}
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href={`mailto:${profile.email}`} class={btnPrimary}>Email me</a>
+      {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer" class={btnSecondary}>LinkedIn</a>}
+      {profile.github && <a href={profile.github} target="_blank" rel="noreferrer" class={btnSecondary}>GitHub</a>}
+    </div>
+  </section>
+</main>

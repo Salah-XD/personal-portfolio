@@ -1,5 +1,6 @@
 {
   "name": "personal-portfolio",
+  "displayName": "This website",
   "plainDescription": "This website. The full source is on GitHub.",
   "description": "This site — built with Astro 5, React, Keystatic, deployed on Vercel.",
   "tech": [

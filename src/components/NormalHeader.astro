@@ -1,0 +1,62 @@
+---
+// Normal-mode site header. Wrap usages in .normal-only (pages render a dev
+// header too; CSS shows one).
+import ThemeToggle from './ThemeToggle';
+import ModeToggle from './ModeToggle';
+import { getProfile } from '../lib/site';
+
+interface Props {
+  current?: 'home' | 'about' | 'writing' | 'press' | 'other';
+}
+const { current = 'other' } = Astro.props;
+const profile = await getProfile();
+
+const links = [
+  { key: 'about', label: 'About', href: '/about' },
+  { key: 'ventures', label: 'Ventures', href: '/#companies' },
+  { key: 'writing', label: 'Writing', href: '/blog/' },
+  { key: 'press', label: 'Press', href: '/press' },
+  { key: 'contact', label: 'Contact', href: '/#hello' },
+];
+---
+
+<header class="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-night/90 backdrop-blur font-body">
+  <nav aria-label="Main" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-4">
+    <a href="/" class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white whitespace-nowrap">{profile.name}</a>
+
+    <ul class="hidden lg:flex items-center gap-7 text-[15px] font-medium">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            aria-current={current === l.key ? 'page' : undefined}
+            class={current === l.key
+              ? 'text-accent dark:text-accent-light font-semibold'
+              : 'text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'}
+          >{l.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <ModeToggle client:load />
+      <ThemeToggle client:load className="!w-11 !h-11 !rounded-full text-slate-700 dark:text-slate-300" />
+      <details class="lg:hidden relative">
+        <summary class="list-none w-11 h-11 rounded-full flex items-center justify-center cursor-pointer text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </summary>
+        <ul class="absolute right-0 mt-2 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-2 z-50">
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                aria-current={current === l.key ? 'page' : undefined}
+                class="block px-4 py-3 rounded-xl text-[15px] font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>

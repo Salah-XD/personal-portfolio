@@ -7,6 +7,8 @@ interface Props {
   variant?: 'inline' | 'card';
   title?: string;
   description?: string;
+  /** 'normal' = plain-English site design; 'dev' = terminal look (default). */
+  look?: 'normal' | 'dev';
 }
 
 type Status = 'idle' | 'sending' | 'ok' | 'error';
@@ -16,6 +18,7 @@ export default function NewsletterForm({
   variant = 'inline',
   title = 'Get new posts in your inbox',
   description = 'Tech, design, and building products. No spam, unsubscribe anytime.',
+  look = 'dev',
 }: Props) {
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
@@ -52,6 +55,47 @@ export default function NewsletterForm({
     }
   };
 
+  if (look === 'normal') {
+    return (
+      <div data-newsletter-form className="font-body rounded-3xl bg-accent-soft dark:bg-accent/15 p-7 sm:p-12 flex flex-wrap items-center justify-between gap-7">
+        <div className="flex-[1_1_380px]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2.5">{title}</h2>
+          <p className="text-base text-slate-600 dark:text-slate-300">{description}</p>
+        </div>
+        <form onSubmit={handleSubmit} className="flex-[1_1_380px] flex flex-wrap gap-2.5">
+          <label className="sr-only" htmlFor={`newsletter-email-${source}`}>Email address</label>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
+            <label htmlFor={`newsletter-website-${source}`}>Website (leave empty)</label>
+            <input id={`newsletter-website-${source}`} type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          </div>
+          <input
+            id={`newsletter-email-${source}`}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="flex-[1_1_220px] min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+          />
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="min-h-[48px] px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-base disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          >
+            {status === 'sending' ? 'Subscribing…' : 'Subscribe'}
+          </button>
+          {message && (
+            <p role="status" className={`basis-full text-sm ${status === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+              {message}
+            </p>
+          )}
+        </form>
+      </div>
+    );
+  }
+
   const wrapperClass =
     variant === 'card'
       ? 'p-6 border rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50'
@@ -61,7 +105,7 @@ export default function NewsletterForm({
     <div data-newsletter-form className={wrapperClass}>
       {variant === 'card' && (
         <>
-          <div className="font-mono text-sm mb-2 text-slate-600 dark:text-emerald-400">
+          <div className="dev-only font-mono text-sm mb-2 text-slate-600 dark:text-emerald-400">
             salahxd@dev:~$ ./subscribe --email
           </div>
           <h3 className="font-mono text-lg sm:text-xl mb-2">{title}</h3>

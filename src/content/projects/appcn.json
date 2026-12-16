@@ -1,5 +1,6 @@
 {
   "name": "appCN",
+  "displayName": "appCN",
   "plainDescription": "Building blocks that help developers make mobile apps faster.",
   "description": "Mobile components you actually own — a shadcn-philosophy, copy-paste component library for React Native.",
   "tech": [

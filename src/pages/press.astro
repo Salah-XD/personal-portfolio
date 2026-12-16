@@ -2,12 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import { ArrowLeft, ExternalLink, Instagram, Play, Newspaper } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
+import ModeToggle from '../components/ModeToggle';
 import SearchPalette from '../components/SearchPalette';
 import SfxToggle from '../components/SfxToggle';
-import { getPress } from '../lib/site';
+import NormalHeader from '../components/NormalHeader.astro';
+import NormalFooter from '../components/NormalFooter.astro';
+import { getPress, getPublications, getProfile } from '../lib/site';
+import { formatDate } from '../lib/format';
 
 // All press content is edited in Keystatic → "Press page".
-const press = await getPress();
+const [press, publications, profile] = await Promise.all([getPress(), getPublications(), getProfile()]);
+const typeLabel = { journal: 'Journal article', conference: 'Conference paper', preprint: 'Preprint', book: 'Book or chapter', article: 'Article', other: 'Publication' } as const;
+const chip = 'inline-flex items-center min-h-[44px] px-[18px] rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800';
+const smallBtn = 'inline-flex items-center min-h-[44px] px-4 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer';
 const videos = press.videos;
 const featuredCoverage = press.featured;
 const coverage = press.articles;
@@ -19,7 +26,118 @@ const posts = press.instagram;
   description="QSat & ParkSat in the media — the ParkSat student-satellite launch and coverage."
   ogType="website"
 >
-  <div class="min-h-screen transition-colors duration-300">
+  <div class="normal-only">
+    <NormalHeader current="press" />
+    <main class="font-body text-slate-900 dark:text-slate-100 max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-24">
+      <h1 class="font-display text-5xl sm:text-[56px] font-bold leading-[1.05] tracking-tight mb-4">{publications.length > 0 ? 'Press & publications' : 'Press'}</h1>
+      {press.intro && <p class="text-lg sm:text-[19px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-[680px] mb-8">{press.intro}</p>}
+      <nav aria-label="On this page" class="flex flex-wrap gap-2 mb-16">
+        {publications.length > 0 && <a href="#publications" class={chip}>Publications</a>}
+        <a href="#articles" class={chip}>Articles</a>
+        {press.videos.length > 0 && <a href="#video" class={chip}>Video</a>}
+        {press.instagram.length > 0 && <a href="#social" class={chip}>On Instagram</a>}
+      </nav>
+
+      {publications.length > 0 && (
+        <section id="publications" class="mb-20 scroll-mt-6">
+          <h2 class="font-display text-3xl font-bold mb-6">Publications</h2>
+          <ul class="border-t border-slate-200 dark:border-slate-800">
+            {publications.map((p) => (
+              <li class="flex flex-wrap items-start gap-x-8 gap-y-4 py-7 border-b border-slate-200 dark:border-slate-800">
+                <span class="w-[72px] font-display text-[22px] font-semibold text-slate-500 dark:text-slate-400">{p.year ?? ''}</span>
+                <div class="flex-[999_1_420px] min-w-0">
+                  <span class="inline-block text-xs font-semibold text-accent dark:text-accent-light bg-accent-soft dark:bg-accent/15 px-2.5 py-1 rounded-full mb-2.5">{typeLabel[p.type]}</span>
+                  <h3 class="text-[21px] font-semibold leading-snug mb-1.5">{p.title}</h3>
+                  <p class="text-[15px] text-slate-600 dark:text-slate-400">{[p.authors, p.venue].filter(Boolean).join(' · ')}</p>
+                  {p.abstract && <p class="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 mt-3 max-w-[720px]">{p.abstract}</p>}
+                  {p.citation && (
+                    <details class="mt-3">
+                      <summary class={smallBtn}>Cite</summary>
+                      <pre class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-sm whitespace-pre-wrap font-mono text-slate-700 dark:text-slate-300">{p.citation}</pre>
+                    </details>
+                  )}
+                </div>
+                <div class="flex gap-2">
+                  {p.url && <a href={p.url} target="_blank" rel="noreferrer" class={smallBtn}>Read</a>}
+                  {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" class={smallBtn}>DOI</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="articles" class="mb-20 scroll-mt-6">
+        <h2 class="font-display text-3xl font-bold mb-6">Articles</h2>
+        {press.featured.outlet && (
+          <article class="flex flex-wrap items-center gap-9 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-5">
+            {press.featured.image && (
+              <img src={press.featured.image} alt={`${press.featured.outlet} coverage of ${press.featured.title || 'QSat'}`} loading="lazy" class="flex-[1_1_320px] max-w-[460px] w-full rounded-2xl object-cover" />
+            )}
+            <div class="flex-[999_1_360px] min-w-0">
+              <p class="text-sm font-semibold text-accent dark:text-accent-light mb-2.5">Featured · {press.featured.outlet}</p>
+              {press.featured.title && <h3 class="font-display text-[28px] font-bold leading-tight mb-3">{press.featured.title}</h3>}
+              {press.featured.caption && <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300 mb-5">{press.featured.caption}</p>}
+              {press.featured.url && <a href={press.featured.url} target="_blank" rel="noreferrer" class="font-semibold text-[15px] text-accent dark:text-accent-light hover:text-accent-hover">Read the article →</a>}
+            </div>
+          </article>
+        )}
+        {press.articles.length > 0 && (
+          <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))]">
+            {press.articles.map((a) => (
+              <a href={a.url} target="_blank" rel="noreferrer" class="flex flex-col gap-2 rounded-2xl bg-slate-50 dark:bg-slate-900/70 p-6 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span class="text-[13px] font-semibold text-slate-600 dark:text-slate-400">{[a.outlet, formatDate(a.date)].filter(Boolean).join(' · ')}</span>
+                <span class="text-lg font-semibold leading-snug">{a.title}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {press.videos.length > 0 && (
+        <section id="video" class="mb-20 scroll-mt-6">
+          <h2 class="font-display text-3xl font-bold mb-6">Video</h2>
+          <div class="grid gap-8">
+            {press.videos.map((v) => (
+              <figure class="max-w-[880px]">
+                <div class="relative w-full overflow-hidden rounded-2xl bg-slate-900" style="aspect-ratio: 16 / 9;">
+                  <iframe class="absolute inset-0 w-full h-full" src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`} title={v.title} loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <figcaption class="text-[15px] text-slate-600 dark:text-slate-400 mt-3">{v.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {press.instagram.length > 0 && (
+        <section id="social" class="mb-20 scroll-mt-6">
+          <h2 class="font-display text-3xl font-bold mb-6">On Instagram</h2>
+          <ul class="border-t border-slate-200 dark:border-slate-800">
+            {press.instagram.map((i) => (
+              <li class="border-b border-slate-200 dark:border-slate-800">
+                <a href={i.url} target="_blank" rel="noreferrer" class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-4 hover:text-accent dark:hover:text-accent-light">
+                  <span class="font-semibold">{i.caption || 'Instagram post'}</span>
+                  <span class="text-sm text-slate-500 dark:text-slate-400">Open on Instagram →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="rounded-3xl bg-accent-soft dark:bg-accent/15 p-8 sm:p-11 flex flex-wrap items-center justify-between gap-5">
+        <div class="flex-[1_1_400px]">
+          <h2 class="font-display text-[28px] font-bold mb-2">Writing about QSat or ShineUp?</h2>
+          <p class="text-base text-slate-600 dark:text-slate-300">Email me for photos, background, or a quick interview.</p>
+        </div>
+        <a href={`mailto:${profile.email}?subject=Press%20enquiry`} class="inline-flex items-center min-h-[48px] px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold">Email for press</a>
+      </section>
+    </main>
+    <NormalFooter />
+  </div>
+
+  <div class="dev-only min-h-screen transition-colors duration-300">
     <header class="border-b border-slate-200 dark:border-slate-700">
       <div class="max-w-4xl mx-auto px-4 py-6 flex items-center justify-between gap-3">
         <a
@@ -32,6 +150,7 @@ const posts = press.instagram;
         <div class="flex items-center gap-2">
           <SearchPalette client:load />
           <SfxToggle client:load />
+          <ModeToggle client:load look="dev" />
           <ThemeToggle client:load />
         </div>
       </div>
@@ -168,5 +287,20 @@ const posts = press.instagram;
   </style>
 
   <!-- Instagram embed renderer (full page loads only; no ClientRouter in use) -->
-  <script is:inline async src="https://www.instagram.com/embed.js"></script>
+  <script is:inline>
+    // Instagram embeds only render in developer mode; load their script only then.
+    (function () {
+      var loaded = false;
+      function load() {
+        if (loaded || !document.documentElement.classList.contains('dev')) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.instagram.com/embed.js';
+        document.body.appendChild(s);
+      }
+      load();
+      window.addEventListener('modechange', load);
+    })();
+  </script>
 </Layout>

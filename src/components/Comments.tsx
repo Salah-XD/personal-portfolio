@@ -70,7 +70,8 @@ export default function Comments({
   return (
     <section className="mt-16">
       <h2 className="font-mono text-xl mb-6 text-slate-700 dark:text-emerald-400">
-        salahxd@dev:~/blog$ ./comments
+        <span className="normal-only">Comments</span>
+        <span className="dev-only">salahxd@dev:~/blog$ ./comments</span>
       </h2>
       <div ref={containerRef} />
     </section>

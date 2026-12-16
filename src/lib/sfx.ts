@@ -80,6 +80,8 @@ export function play(name: Sound) {
   if (typeof window === 'undefined') return;
   if (reducedMotion()) return;
   if (isMuted()) return;
+  // Sounds belong to developer mode only.
+  if (!document.documentElement.classList.contains('dev')) return;
   switch (name) {
     case 'beep':
       tone(880, 60, 'square');

@@ -70,7 +70,8 @@ export default function TableOfContents({ headings }: Props) {
         className="hidden lg:block sticky top-24 self-start max-h-[calc(100vh-8rem)] overflow-y-auto pr-4 scrollbar-thin overscroll-contain"
       >
         <p className="font-mono text-xs uppercase tracking-wider mb-3 text-slate-500 dark:text-emerald-400">
-          ./toc
+          <span className="normal-only">On this page</span>
+          <span className="dev-only">./toc</span>
         </p>
         {list}
       </aside>
@@ -98,7 +99,8 @@ export default function TableOfContents({ headings }: Props) {
           >
             <div className="flex items-center justify-between mb-4">
               <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-emerald-400">
-                ./toc
+                <span className="normal-only">On this page</span>
+                <span className="dev-only">./toc</span>
               </p>
               <button
                 type="button"

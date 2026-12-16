@@ -23,7 +23,8 @@ export default function BootSequence() {
     try {
       booted = sessionStorage.getItem(STORAGE_KEY) === '1';
     } catch {}
-    if (booted || reduce) return;
+    // The boot animation is part of developer mode only.
+    if (booted || reduce || !document.documentElement.classList.contains('dev')) return;
     setShow(true);
     try {
       sessionStorage.setItem(STORAGE_KEY, '1');

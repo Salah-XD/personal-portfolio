@@ -1,5 +1,6 @@
 {
   "name": "glasswatch",
+  "displayName": "Glasswatch",
   "plainDescription": "Checks a website's security from the outside, the way a visitor's browser sees it.",
   "description": "Outside-in, client-side scan engine — the Glasswatch collector (Apache-2.0).",
   "tech": [

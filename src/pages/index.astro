@@ -4,9 +4,19 @@ import Layout from '../layouts/Layout.astro';
 import Portfolio from '../components/Portfolio';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
-import { getProfile, getVentures, getProjects } from '../lib/site';
+import { getProfile, getVentures, getProjects, getHome, getPublications, getPress } from '../lib/site';
+import NormalHeader from '../components/NormalHeader.astro';
+import NormalFooter from '../components/NormalFooter.astro';
+import HomeNormal from '../components/HomeNormal.astro';
 
-const [profile, ventures, projects] = await Promise.all([getProfile(), getVentures(), getProjects()]);
+const [profile, ventures, projects, home, publications, press] = await Promise.all([
+  getProfile(),
+  getVentures(),
+  getProjects(),
+  getHome(),
+  getPublications(),
+  getPress(),
+]);
 const posts = await getCollection('blog');
 const postCount = posts.length;
 const latestPosts = posts
@@ -18,6 +28,8 @@ const latestPosts = posts
     date: post.data.date,
     excerpt: post.data.excerpt || '',
     slug: post.id,
+    category: post.data.category,
+    readTime: post.data.readTime,
   }));
 
 const codingSince = 2019;
@@ -75,13 +87,29 @@ const status = {
   title="Mohd Salahudeen - software engineer & founder of QSat & ShineUp"
   description="Mohd Salahudeen (salahxd) — software engineer and founder of QSat and ShineUp. I build software, GIS platforms, and student satellites — writing the code and running the companies."
 >
-  <Portfolio
-    client:load
-    profile={profile}
-    ventures={ventures}
-    projects={projects}
-    stats={{ postCount, publicRepos, githubFollowers, yearsCoding, buildTime, commitSha, postsTrend }}
-    latestPosts={latestPosts}
-    status={status}
-  />
+  <div class="normal-only">
+    <NormalHeader current="home" />
+    <HomeNormal
+      profile={profile}
+      ventures={ventures}
+      projects={projects}
+      home={home}
+      latestPosts={latestPosts}
+      publications={publications}
+      press={press}
+    />
+    <NormalFooter />
+  </div>
+  <!-- Developer mode: hydrates only when visible, so normal visitors skip its JS. -->
+  <div class="dev-only">
+    <Portfolio
+      client:visible
+      profile={profile}
+      ventures={ventures}
+      projects={projects}
+      stats={{ postCount, publicRepos, githubFollowers, yearsCoding, buildTime, commitSha, postsTrend }}
+      latestPosts={latestPosts}
+      status={status}
+    />
+  </div>
 </Layout>

@@ -28,5 +28,5 @@ export default function CrtOverlay() {
   }, []);
 
   if (!on) return null;
-  return <div aria-hidden="true" className="crt-overlay" />;
+  return <div aria-hidden="true" className="crt-overlay dev-only" />;
 }

@@ -1,0 +1,18 @@
+---
+// Normal-mode site footer. Wrap usages in .normal-only.
+import { getProfile } from '../lib/site';
+const profile = await getProfile();
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 dark:border-slate-800 font-body">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-7 flex flex-wrap justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+    <span>© {year} {profile.name} · Built in {profile.location || 'India'}</span>
+    <ul class="flex flex-wrap gap-5">
+      <li><a href="/now" class="text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Now</a></li>
+      <li><a href="/uses" class="text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Uses</a></li>
+      <li><a href="/rss.xml" class="text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">RSS</a></li>
+      {profile.github && <li><a href={profile.github} target="_blank" rel="noreferrer" class="text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">GitHub</a></li>}
+    </ul>
+  </div>
+</footer>

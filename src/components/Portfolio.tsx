@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import ThemeToggle from './ThemeToggle';
+import ModeToggle from './ModeToggle';
 import SearchPalette from './SearchPalette';
 import MobileNav from './MobileNav';
 import SmoothScroll, { smoothScrollTo } from './SmoothScroll';
@@ -191,7 +192,8 @@ function Portfolio({ profile, ventures, projects, stats, latestPosts, status }: 
           <div className="flex items-center gap-2">
             <SearchPalette />
             <SfxToggle />
-            <ThemeToggle />
+            <ModeToggle look="dev" />
+              <ThemeToggle />
             <MobileNav items={[...navItems, ...extraLinks]} />
           </div>
         </div>

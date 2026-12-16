@@ -1,5 +1,6 @@
 {
   "name": "archify",
+  "displayName": "Archify",
   "plainDescription": "A Chrome extension that shows how any website is built, and where it might be unsafe.",
   "description": "Architecture intelligence + client-side security for any web app, right in the browser — a local-first Chrome MV3 extension.",
   "tech": [

@@ -20,6 +20,7 @@ export interface Profile {
   devHeadline: string;
   devTagline: string;
   bio: string[];
+  focusAreas: { title: string; description: string; icon: 'code' | 'orbit' | 'building' | 'pen' }[];
   currentlyBuilding: { name: string; url: string | null; description: string };
   contactHeading: string;
   contactText: string;
@@ -44,6 +45,7 @@ export type ProjectStatus = 'live' | 'development' | 'archived';
 export interface Project {
   slug: string;
   name: string;
+  displayName: string;
   plainDescription: string;
   description: string;
   tech: string[];
@@ -91,6 +93,7 @@ export async function getProfile(): Promise<Profile> {
   return {
     ...p,
     bio: [...p.bio],
+    focusAreas: p.focusAreas.map((f) => ({ ...f })),
     currentlyBuilding: { ...p.currentlyBuilding },
   };
 }
@@ -134,6 +137,7 @@ export async function getProjects(): Promise<Project[]> {
     .map(({ slug, entry }) => ({
       slug,
       ...entry,
+      displayName: entry.displayName || entry.name,
       tech: [...entry.tech],
       order: entry.order ?? 10,
     }))
@@ -150,4 +154,24 @@ export async function getPublications(): Promise<Publication[]> {
       return { slug, ...rest };
     })
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (b.date ?? '').localeCompare(a.date ?? ''));
+}
+
+export interface NowContent {
+  lastUpdated: string;
+  mood: string;
+  focus: string[];
+  learning: string[];
+  notWorkingOn: string[];
+}
+
+export async function getNow(): Promise<NowContent | null> {
+  const n = await reader.singletons.now.read();
+  if (!n) return null;
+  return {
+    lastUpdated: n.lastUpdated,
+    mood: n.mood,
+    focus: [...n.focus],
+    learning: [...n.learning],
+    notWorkingOn: [...n.notWorkingOn],
+  };
 }

@@ -91,6 +91,10 @@ export default config({
       columns: ['name', 'status'],
       schema: {
         name: fields.slug({ name: { label: 'Name' } }),
+        displayName: fields.text({
+          label: 'Display name (normal mode)',
+          description: 'Optional. e.g. "Archify" or "This website". Defaults to the name.',
+        }),
         plainDescription: fields.text({
           label: 'Description (normal mode)',
           description: 'Plain English, for non-technical visitors.',
@@ -190,6 +194,26 @@ export default config({
           description: 'Each item is one paragraph.',
           itemLabel: (props) => props.value.slice(0, 60) || 'New paragraph',
         }),
+        focusAreas: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+            description: fields.text({ label: 'Description', multiline: true }),
+            icon: fields.select({
+              label: 'Icon',
+              options: [
+                { label: 'Code', value: 'code' },
+                { label: 'Orbit', value: 'orbit' },
+                { label: 'Building', value: 'building' },
+                { label: 'Pen', value: 'pen' },
+              ],
+              defaultValue: 'code',
+            }),
+          }),
+          {
+            label: 'What I work on (About page cards)',
+            itemLabel: (props) => props.fields.title.value || 'New area',
+          }
+        ),
         currentlyBuilding: fields.object(
           {
             name: fields.text({ label: 'Name' }),

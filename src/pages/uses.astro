@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import { ArrowLeft } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
+import ModeToggle from '../components/ModeToggle';
 import SearchPalette from '../components/SearchPalette';
 import SfxToggle from '../components/SfxToggle';
+import NormalHeader from '../components/NormalHeader.astro';
+import NormalFooter from '../components/NormalFooter.astro';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
@@ -17,7 +20,32 @@ const sections = data?.sections ?? [];
   description="Tools, hardware, and services that I use daily."
   ogType="website"
 >
-  <div class="min-h-screen transition-colors duration-300">
+  <div class="normal-only">
+    <NormalHeader />
+    <main class="font-body text-slate-900 dark:text-slate-100 max-w-[860px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-24">
+      <p class="text-[15px] font-semibold text-accent dark:text-accent-light mb-3">Uses</p>
+      <h1 class="font-display text-5xl sm:text-[56px] font-bold leading-[1.05] tracking-tight mb-4">Tools I use</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 mb-12">The hardware, software and services I use day to day.</p>
+      {sections.map((section) => (
+        <section class="mb-12">
+          <h2 class="font-display text-2xl font-bold mb-4">{section.heading}</h2>
+          <ul class="border-t border-slate-200 dark:border-slate-800">
+            {section.items.map((item) => (
+              <li class="py-4 border-b border-slate-200 dark:border-slate-800">
+                {item.url
+                  ? <a href={item.url} target="_blank" rel="noreferrer" class="font-semibold text-[17px] hover:text-accent dark:hover:text-accent-light">{item.name}</a>
+                  : <span class="font-semibold text-[17px]">{item.name}</span>}
+                {item.detail && <p class="text-[15px] text-slate-600 dark:text-slate-400 mt-1">{item.detail}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+    <NormalFooter />
+  </div>
+
+  <div class="dev-only min-h-screen transition-colors duration-300">
     <header class="border-b border-slate-200 dark:border-slate-700">
       <div class="max-w-4xl mx-auto px-4 py-6 flex items-center justify-between gap-3">
         <a href="/" class="flex items-center space-x-2 font-mono text-sm hover:text-slate-700 dark:hover:text-emerald-400 transition-colors">
@@ -27,6 +55,7 @@ const sections = data?.sections ?? [];
         <div class="flex items-center gap-2">
           <SearchPalette client:load />
           <SfxToggle client:load />
+          <ModeToggle client:load look="dev" />
           <ThemeToggle client:load />
         </div>
       </div>

@@ -7,6 +7,7 @@ import Konami from '../components/Konami';
 import CrtOverlay from '../components/CrtOverlay';
 import KeyboardHelp from '../components/KeyboardHelp';
 import GlobalShortcuts from '../components/GlobalShortcuts';
+import WelcomePrompt from '../components/WelcomePrompt';
 import { getProfile } from '../lib/site';
 
 interface Props {
@@ -155,7 +156,7 @@ const sourceComment = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -164,14 +165,18 @@ const sourceComment = [
     <script is:inline>
       (function () {
         try {
+          var root = document.documentElement;
+          // Site mode: normal (default) or dev (terminal look). See src/lib/mode.ts.
+          var mode = localStorage.getItem('site-mode');
+          if (mode === 'dev') root.classList.add('dev');
+          else root.classList.remove('dev');
           var stored = localStorage.getItem('theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'dark';
-          if (theme === 'dark') document.documentElement.classList.add('dark');
-          else document.documentElement.classList.remove('dark');
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
+          // Developer mode has always defaulted to dark; normal mode follows the system.
+          var theme = stored === 'light' || stored === 'dark' ? stored : mode === 'dev' || prefersDark ? 'dark' : 'light';
+          if (theme === 'dark') root.classList.add('dark');
+          else root.classList.remove('dark');
+        } catch (e) {}
       })();
     </script>
 
@@ -184,6 +189,7 @@ const sourceComment = [
     <CrtOverlay client:load />
     <KeyboardHelp client:load />
     <GlobalShortcuts client:load />
+    <WelcomePrompt client:idle />
     <Analytics />
     <SpeedInsights />
 

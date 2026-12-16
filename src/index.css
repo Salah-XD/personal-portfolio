@@ -146,24 +146,24 @@ html.dark .astro-code span {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   Retro pixel-art cursors
+   Retro pixel-art cursors (developer mode only)
    ──────────────────────────────────────────────────────────────── */
 
 /* Light theme — darker green for contrast on slate-50 background */
-html, body {
+html.dev, html.dev body {
   cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDExIDE4IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxnIGZpbGw9IiMwMDAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iNCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PC9nPjxnIGZpbGw9IiMwNDc4NTciPjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjMiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjIiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48L2c+PC9zdmc+') 1 1, auto;
 }
 
-a, button, [role="button"], [role="link"], summary, label[for], [data-cursor] {
+html.dev a, html.dev button, html.dev [role="button"], html.dev [role="link"], html.dev summary, html.dev label[for], html.dev [data-cursor] {
   cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDExIDE4IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxnIGZpbGw9IiMwMDAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iNCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PC9nPjxnIGZpbGw9IiMxMGI5ODEiPjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjMiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjIiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48L2c+PC9zdmc+') 1 1, pointer;
 }
 
 /* Dark theme — brighter green for contrast on slate-900 background */
-html.dark, html.dark body {
+html.dev.dark, html.dev.dark body {
   cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDExIDE4IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxnIGZpbGw9IiMwMDAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iNCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PC9nPjxnIGZpbGw9IiMxMGI5ODEiPjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjMiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjIiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48L2c+PC9zdmc+') 1 1, auto;
 }
 
-html.dark a, html.dark button, html.dark [role="button"], html.dark [role="link"], html.dark summary, html.dark label[for], html.dark [data-cursor] {
+html.dev.dark a, html.dev.dark button, html.dev.dark [role="button"], html.dev.dark [role="link"], html.dev.dark summary, html.dev.dark label[for], html.dev.dark [data-cursor] {
   cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDExIDE4IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxnIGZpbGw9IiMwMDAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iNCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PC9nPjxnIGZpbGw9IiM2ZWU3YjciPjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjMiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iNyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjIiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSI0Ii8+PHJlY3QgeD0iMSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48L2c+PC9zdmc+') 1 1, pointer;
 }
 
@@ -298,3 +298,55 @@ html.dark .crt-overlay {
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Site modes (src/lib/mode.ts). Normal mode is the default; the terminal
+   look lives behind html.dev. Both trees are rendered, CSS shows one.
+   ------------------------------------------------------------------ */
+html:not(.dev) .dev-only { display: none !important; }
+html.dev .normal-only { display: none !important; }
+
+html:not(.dev) body {
+  background-color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+html.dark:not(.dev) body { background-color: #0b1220; }
+
+/* Mode switch knob + track follow the html class, so SSR never flips. */
+.mode-track { background-color: #cbd5e1; }
+html.dark .mode-track { background-color: #334155; }
+html.dev .mode-track { background-color: #10b981; }
+.mode-knob { transform: translateX(0); }
+html.dev .mode-knob { transform: translateX(14px); }
+
+/* Blog posts read in a serif in normal mode. */
+html:not(.dev) .post-prose {
+  font-family: 'Source Serif 4', Georgia, Cambria, serif;
+  font-size: 1.1875rem;
+  line-height: 1.75;
+}
+html:not(.dev) .post-prose :is(h1, h2, h3, h4) {
+  font-family: 'Space Grotesk', Inter, ui-sans-serif, sans-serif;
+  letter-spacing: -0.01em;
+}
+html:not(.dev) .post-prose :is(table, figcaption) {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+html:not(.dev) .post-prose a { color: #3346d3; }
+html:not(.dev) .post-prose a:hover { color: #1e2b9c; }
+html.dark:not(.dev) .post-prose a { color: #a5b4fc; }
+html.dark:not(.dev) .post-prose a:hover { color: #c7d2fe; }
+html:not(.dev) .post-prose blockquote { border-left-color: #3346d3; }
+html.dark:not(.dev) .post-prose blockquote { border-left-color: #a5b4fc; }
+
+/* Shared islands (post page) inside [data-adapt] take the normal look in
+   normal mode: mono → Inter, emerald accents → indigo. */
+html:not(.dev) [data-adapt] .font-mono,
+html:not(.dev) [data-adapt].font-mono { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+html.dark:not(.dev) [data-adapt] :is(.dark\:text-emerald-400, .dark\:hover\:text-emerald-400:hover) { color: #a5b4fc; }
+html.dark:not(.dev) [data-adapt] :is(.dark\:bg-emerald-500, .dark\:bg-emerald-400) { background-color: #a5b4fc; }
+html.dark:not(.dev) [data-adapt] .dark\:border-emerald-500\/40 { border-color: rgba(165, 180, 252, 0.4); }
+html.dark:not(.dev) [data-adapt] .dark\:bg-emerald-500\/5 { background-color: rgba(51, 70, 211, 0.12); }
+html:not(.dev) [data-adapt] .reading-bar { background-color: #3346d3; }
+html.dark:not(.dev) [data-adapt] .reading-bar { background-color: #a5b4fc; }
