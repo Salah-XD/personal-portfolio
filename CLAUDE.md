@@ -45,6 +45,10 @@ Top-level islands: `src/components/Portfolio.tsx` and `src/components/BlogList.t
 
 Theme is `class="dark"` on `<html>`, set by an inline script in `src/layouts/Layout.astro` (FOUC-free). React state lives in `src/lib/theme.ts` (`useTheme()` hook). Both islands and the post page read the same source of truth, and the toggle persists in `localStorage` and broadcasts across tabs via a `themechange` event + `storage` listener. Components must use Tailwind `dark:` variants — do not reintroduce `isDark ?` ternaries.
 
+### Site modes (normal vs developer)
+
+Normal mode (plain-English design: Space Grotesk / Inter / Source Serif 4, `accent` colors in `tailwind.config.js`) is the default; the original terminal look is **developer mode**. The mode is a `dev` class on `<html>`, set before paint by the inline script in `Layout.astro` (localStorage `site-mode`), with `src/lib/mode.ts` as the React side (`useMode`, `setMode`). Pages render **both** trees — wrap them in `.normal-only` / `.dev-only` (rules in `src/index.css`) — and dev-only React islands use `client:visible` so normal visitors don't download them. Shared islands show mode-specific labels with dual `<span class="normal-only">…</span><span class="dev-only">…</span>` instead of reading state (no hydration flicker); inside `[data-adapt]` normal mode remaps `font-mono` and emerald accents via CSS. Sounds, boot animation, CRT overlay, pixel cursor and Instagram embeds are dev-only. `WelcomePrompt` asks first-time visitors which mode they want. Normal-mode components: `NormalHeader`, `NormalFooter`, `HomeNormal`, `ModeToggle`.
+
 ### Motion
 
 Lenis + GSAP are wired through `src/components/SmoothScroll.tsx` and `src/lib/gsap.ts`. Each island wraps its content in `<SmoothScroll>` (Lenis is per-island). `useEntranceAnimations` (in `src/lib/useEntranceAnimations.ts`) runs `gsap.context()` over `data-anim="…"` markers. All motion is gated behind `prefers-reduced-motion`. Do **not** combine GSAP ScrollTrigger with Astro's `<ClientRouter>` View Transitions — they conflict.
